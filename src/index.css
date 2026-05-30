@@ -1,0 +1,18 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --surface-base: #fff;
+  --surface-elevated: #f2f1ed;
+  --content-primary: #000;
+  --content-secondary: rgba(0,0,0,.55);
+  --content-contrast: #fff;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { background: var(--surface-base); }

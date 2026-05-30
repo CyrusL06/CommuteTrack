@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handhold — A dedicated guide for every buyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --surface-base: #fff;
+    --surface-elevated: #f2f1ed;
+    --content-primary: #000;
+    --content-secondary: rgba(0,0,0,.55);
+    --content-contrast: #fff;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+  /* Announcement */
+  .announcement {
+    background: #f2f1ed;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--content-primary);
+    letter-spacing: -.18px;
+    cursor: pointer;
+    transition: background .2s;
+    line-height: 1.25;
+  }
+  .announcement:hover { background: #e8e7e3; }
+  .announcement a { color: inherit; text-decoration: none; }
+  .announcement .arrow { display: inline-block; overflow: hidden; width: 0; opacity: 0; transition: all .2s; vertical-align: middle; }
+  .announcement:hover .arrow { width: 16px; opacity: 1; margin-left: 4px; }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    padding: 16px 32px;
+  }
+  .header-inner {
+    max-width: 1512px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo svg { display: block; }
+  nav { display: flex; align-items: center; gap: 8px; }
+  nav a, nav button {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 9999px;
+    font-size: 14px;
+    letter-spacing: -.13px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--content-primary);
+    text-decoration: none;
+    transition: background .15s;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  nav a:hover, nav button:hover { background: #f7f6f5; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    min-width: 1440px;
+    aspect-ratio: 3024/1592;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 24px;
+  }
+
+  .hero h1 {
+    font-weight: 200;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: var(--content-primary);
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: clamp(16px, 1.4vw, 20px);
+    color: var(--content-secondary);
+    line-height: 1.5;
+    margin-bottom: 32px;
+  }
+
+  .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -.13px;
+    background: var(--content-primary);
+    color: var(--content-contrast);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-primary:hover { background: #2a2420; }
+  .btn-primary svg { flex-shrink: 0; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -.13px;
+    background: var(--surface-elevated);
+    color: var(--content-primary);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { background: #e8e7e3; }
+
+  /* Stats */
+  .stats {
+    padding: 80px 32px;
+    background: var(--surface-base);
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 56px;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--content-primary);
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--content-secondary);
+    margin-top: 8px;
+    line-height: 1.5;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Testimonial */
+  .testimonial {
+    max-width: 800px;
+    margin: 0 auto 80px;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .testimonial blockquote {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--content-secondary);
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -.01em;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .testimonial-author .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0ddd5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .testimonial-author .info { text-align: left; }
+  .testimonial-author .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--content-primary);
+  }
+  .testimonial-author .title {
+    font-size: 13px;
+    color: var(--content-secondary);
+    margin-top: 1px;
+  }
+
+  /* Demo CTA */
+  .demo-cta {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 32px;
+  }
+  .demo-cta-inner {
+    background: var(--surface-elevated);
+    border-radius: 16px;
+    padding: 80px 48px;
+    text-align: center;
+  }
+  .demo-cta .tag {
+    display: inline-flex;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: var(--surface-base);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: var(--content-primary);
+  }
+  .demo-cta h2 {
+    font-size: 48px;
+    font-weight: 200;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    margin-bottom: 16px;
+    color: var(--content-primary);
+  }
+  .demo-cta p {
+    font-size: 16px;
+    color: var(--content-secondary);
+    margin-bottom: 24px;
+  }
+
+  /* Features */
+  .features {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+  .features-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 64px;
+  }
+  .features-heading h2 {
+    font-size: 44px;
+    font-weight: 200;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--content-primary);
+  }
+  .features-heading p {
+    font-size: 16px;
+    color: var(--content-secondary);
+    line-height: 1.6;
+  }
+  .feature-cards { display: flex; flex-direction: column; gap: 24px; }
+  .feature-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--surface-elevated);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .feature-card-content {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .feature-card .badge {
+    display: inline-flex;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: var(--surface-base);
+    font-size: 13px;
+    font-weight: 500;
+    width: fit-content;
+    margin-bottom: 12px;
+    color: var(--content-primary);
+  }
+  .feature-card h3 {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 28px;
+    color: var(--content-primary);
+    max-width: 480px;
+  }
+  .feature-card .feature-list { list-style: none; }
+  .feature-card .feature-list li {
+    padding: 18px 0;
+    border-top: 1px solid rgba(0,0,0,.06);
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .feature-card .feature-list li:last-child { border-bottom: 1px solid rgba(0,0,0,.06); }
+  .feature-card .feature-list li:hover { opacity: .7; }
+  .feature-card .feature-list .feat-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--content-primary);
+    margin-bottom: 4px;
+  }
+  .feature-card .feature-list .feat-desc {
+    font-size: 14px;
+    color: var(--content-secondary);
+    line-height: 1.5;
+  }
+  .feature-card-visual {
+    position: relative;
+    min-height: 400px;
+    overflow: hidden;
+    background: var(--surface-elevated);
+  }
+  .feature-card-visual canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Steps */
+  .steps {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+  .steps h2 {
+    font-size: 44px;
+    font-weight: 200;
+    letter-spacing: -.03em;
+    text-align: center;
+    margin-bottom: 48px;
+    color: var(--content-primary);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .step { text-align: center; }
+  .step .number {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--content-primary);
+    margin-bottom: 12px;
+  }
+  .step p {
+    font-size: 15px;
+    color: var(--content-secondary);
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  /* Footer CTA */
+  .footer-cta {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    text-align: center;
+  }
+  .footer-cta h2 {
+    font-size: 44px;
+    font-weight: 200;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--content-primary);
+  }
+  .footer-cta > p {
+    font-size: 16px;
+    color: var(--content-secondary);
+    margin-bottom: 32px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+  .features-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 64px;
+    text-align: left;
+  }
+  .feature-3col h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--content-primary);
+  }
+  .feature-3col p {
+    font-size: 14px;
+    color: var(--content-secondary);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px;
+    border-top: 1px solid rgba(0,0,0,.06);
+    font-size: 12px;
+    color: var(--content-secondary);
+    line-height: 1.6;
+  }
+  .footer-disclaimer {
+    color: var(--content-secondary);
+    margin-bottom: 24px;
+  }
+  .footer-sections h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--content-primary);
+    margin-bottom: 12px;
+  }
+  .footer-sections a {
+    display: block;
+    color: var(--content-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 8px;
+    transition: color .2s;
+  }
+  .footer-sections a:hover { color: var(--content-primary); }
+
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: 1fr; gap: 32px; }
+    .feature-card { grid-template-columns: 1fr; }
+    .feature-card-content { padding: 32px; }
+    .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+    .features-3col { grid-template-columns: 1fr; gap: 24px; }
+    .hero h1 { font-size: 40px; }
+    .demo-cta-inner { padding: 48px 24px; }
+    .demo-cta h2 { font-size: 32px; }
+    .features-heading h2 { font-size: 32px; }
+    header { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <a href="#" target="_blank">
+    We raised €3M to grow your revenue on autopilot. Read the announcement
+    <span class="arrow">→</span>
+  </a>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="/" aria-label="Handhold home" class="logo">
+      <svg width="144" height="20" viewBox="0 0 144 20" fill="none">
+        <text x="0" y="16" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#000">Handhold</text>
+      </svg>
+    </a>
+    <nav>
+      <button>Resources ▾</button>
+      <a href="#">Get started</a>
+      <a href="#">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-bg-poster-DHP7rq26.jpg">
+    <source src="/assets/hero-bg-CrolrTcb.webm" type="video/webm">
+    <source src="/assets/hero-bg-CrlyHihz.mp4" type="video/mp4">
+  </video>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <h1>A dedicated guide for every buyer</h1>
+    <p>AI agents running tailored demos &amp; onboarding 24/7</p>
+    <div class="btn-group">
+      <button class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 5.5L10 8l-3.5 2.5v-5z" fill="currentColor"/></svg>
+        See AI demo
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div>
+    <div class="stat-number">60%</div>
+    <div class="stat-label">reduction in bad fit sales calls</div>
+  </div>
+  <div>
+    <div class="stat-number">20%</div>
+    <div class="stat-label">month-on-month increase in total SQLs</div>
+  </div>
+  <div>
+    <div class="stat-number">24/7</div>
+    <div class="stat-label">AI-powered lead qualification &amp; engagement</div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <blockquote>"Our sales reps are less occupied with bad fit leads, creating extra capacity for outbound, and Handhold's agent has been super useful for coverage outside of regular business hours."</blockquote>
+  <div class="testimonial-author">
+    <div class="avatar">AR</div>
+    <div class="info">
+      <div class="name">Alasdair Reynolds</div>
+      <div class="title">Head of Growth at Parim</div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-cta">
+  <div class="demo-cta-inner">
+    <div class="tag">AI Demo</div>
+    <h2>See Handhold in action</h2>
+    <p>Let our agent walk you through our product</p>
+    <button class="btn-primary">Start demo</button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-heading">
+    <h2>Deploy agents across your customer journey</h2>
+    <p>Most buyer journeys are full of hurdles, each contributing to drop-off. Let our agents handhold your prospects from intent to activation.</p>
+  </div>
+  <div class="feature-cards">
+    <div class="feature-card">
+      <div class="feature-card-content">
+        <div class="badge">Inbound Q&amp;A agent</div>
+        <h3>Help leads validate with AI chat</h3>
+        <ul class="feature-list">
+          <li><div class="feat-title">Engages visitors and answers their questions</div><div class="feat-desc">Discovers what customers are looking for, responds in real time, and turns curiosity into meaningful interactions.</div></li>
+          <li><div class="feat-title">Qualifies leads and nudges them towards next steps</div><div class="feat-desc">Identifies intent, filters high-value leads, and guides prospects toward the right next action.</div></li>
+          <li><div class="feat-title">Retains memory and passes context</div><div class="feat-desc">Remembers every conversation and seamlessly shares context across agents for a continuous experience.</div></li>
+        </ul>
+      </div>
+      <div class="feature-card-visual"><canvas id="qa-canvas"></canvas></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-visual"><canvas id="demo-canvas"></canvas></div>
+      <div class="feature-card-content">
+        <div class="badge">Demo agent</div>
+        <h3>Give 1:1 demos at scale with an AI expert</h3>
+        <ul class="feature-list">
+          <li><div class="feat-title">Runs deep-dive demo sessions</div><div class="feat-desc">Delivers interactive, personalised demos by showing your live product in real time.</div></li>
+          <li><div class="feat-title">Gathers insights from conversations</div><div class="feat-desc">Captures key signals, needs, and preferences directly from each interaction.</div></li>
+          <li><div class="feat-title">Turns visitors into customers</div><div class="feat-desc">Equips prospects with the knowledge they need to become buyers and gets them started.</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-content">
+        <div class="badge">Onboarding agent</div>
+        <h3>Provide tailored onboarding with an AI guide</h3>
+        <ul class="feature-list">
+          <li><div class="feat-title">Knows your product inside out</div><div class="feat-desc">Ingests your knowledge base, indexes your entire product, and keeps itself up to date.</div></li>
+          <li><div class="feat-title">Navigates directly inside your UI</div><div class="feat-desc">Shows new customers how to use your product with a second cursor.</div></li>
+          <li><div class="feat-title">Helps your users reach their goals</div><div class="feat-desc">Tailors onboarding paths for every account, boosting activation rates.</div></li>
+        </ul>
+      </div>
+      <div class="feature-card-visual"><canvas id="onboarding-canvas"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <h2>Get started in minutes</h2>
+  <div class="steps-grid">
+    <div class="step"><div class="number">1.</div><p>Link your website &amp; knowledge base</p></div>
+    <div class="step"><div class="number">2.</div><p>Handhold generates the agents, you refine their goals and messaging</p></div>
+    <div class="step"><div class="number">3.</div><p>Deploy with a simple code snippet</p></div>
+  </div>
+  <div style="text-align:center;margin-top:40px">
+    <button class="btn-primary">Get started</button>
+    <p style="margin-top:12px;font-size:13px;color:var(--content-secondary)">First version ready in minutes, go live in 1-3 days</p>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <h2>Scale personalised sales<br>without growing your team</h2>
+  <p>Give a dedicated guide to every buyer – Handhold agents are always available. If human touch is needed, you'll know.</p>
+  <button class="btn-primary">Get started</button>
+  <div class="features-3col">
+    <div class="feature-3col"><h3>Live 24/7</h3><p>Always available to interact with visitors.</p></div>
+    <div class="feature-3col"><h3>Multilingual</h3><p>Supports 50+ languages.</p></div>
+    <div class="feature-3col"><h3>Tailored for each prospect</h3><p>Adapts every session to the buyer.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-disclaimer">
+    Handhold (&ldquo;Handhold&rdquo;) provides technology and AI-powered agents designed to help businesses engage visitors, qualify inbound leads, deliver personalized product experiences, and guide users through onboarding. Handhold is a software platform and does not provide sales, marketing, legal, or advisory services.<br><br>
+    Any customer interactions, product information, or recommendations generated through Handhold agents are based on the configuration and data provided by the customer. Handhold does not control, verify, or guarantee the accuracy, completeness, or suitability of any information presented through its platform. By using this website or the Handhold platform, you acknowledge that all content is provided for informational and operational purposes only and agree to our Terms of Use and Privacy Policy.
+  </p>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px">
+    <div><h4 style="font-size:13px;font-weight:600;color:var(--content-primary);margin-bottom:12px">Handhold</h4><a href="#" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Sign in</a><a href="mailto:support@handhold.io" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Contact us</a><a href="#" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Careers</a></div>
+    <div><h4 style="font-size:13px;font-weight:600;color:var(--content-primary);margin-bottom:12px">Legal</h4><a href="#" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Privacy policy</a><a href="#" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Cookie policy</a><a href="#" style="display:block;color:var(--content-secondary);text-decoration:none;font-size:13px;margin-bottom:8px">Responsible disclosure</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+(function() {
+  var canvas = document.getElementById('hero-canvas');
+  var video = document.getElementById('hero-video');
+
+  var orbScene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.z = 12;
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+
+  function resize() {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var orbGroup = new THREE.Group();
+  orbScene.add(orbGroup);
+
+  var orbs = [];
+  var count = 8;
+
+  for (var i = 0; i < count; i++) {
+    var size = 0.3 + Math.random() * 0.8;
+    var geo = new THREE.SphereGeometry(size, 24, 24);
+    var mat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color().setHSL(0.08, 0.12, 0.94),
+      metalness: 0.0,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.2 + Math.random() * 0.15,
+      envMapIntensity: 0.2,
+    });
+    var mesh = new THREE.Mesh(geo, mat);
+
+    var angle = Math.random() * Math.PI * 2;
+    var radius = 3 + Math.random() * 4;
+    mesh.position.x = Math.cos(angle) * radius;
+    mesh.position.y = Math.sin(angle) * radius * 0.6;
+    mesh.position.z = -2 + Math.random() * 4;
+
+    orbGroup.add(mesh);
+    orbs.push({
+      mesh: mesh,
+      radius: radius,
+      angle: angle,
+      speed: 0.002 + Math.random() * 0.005,
+      ampY: 0.2 + Math.random() * 0.5,
+      ampZ: 0.1 + Math.random() * 0.3,
+      phase: Math.random() * Math.PI * 2,
+      rotSpeed: 0.003 + Math.random() * 0.01,
+      floatSpeed: 0.003 + Math.random() * 0.008,
+    });
+  }
+
+  function animate() {
+    var time = Date.now() * 0.001;
+    for (var i = 0; i < orbs.length; i++) {
+      var o = orbs[i];
+      o.angle += o.speed;
+      o.mesh.position.x = Math.cos(o.angle + time * 0.0003) * o.radius;
+      o.mesh.position.y = Math.sin(o.angle * 0.8 + time * 0.0004 + o.phase) * o.radius * 0.5 + Math.sin(time * o.floatSpeed + o.phase) * o.ampY;
+      o.mesh.position.z = -1 + Math.sin(time * o.floatSpeed * 0.7 + o.phase) * o.ampZ;
+      o.mesh.rotation.x += o.rotSpeed * 0.5;
+      o.mesh.rotation.y += o.rotSpeed;
+    }
+    renderer.render(orbScene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+function createFeatureCanvas(id) {
+  var canvas = document.getElementById(id);
+  if (!canvas) return;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  camera.position.z = 1;
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  function resize() {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    renderer.setSize(rect.width, rect.height, false);
+    if (mat.uniforms) mat.uniforms.uResolution.value.set(rect.width, rect.height);
+  }
+
+  var ro = new ResizeObserver(function(){ resize(); });
+  ro.observe(canvas.parentElement);
+  resize();
+  window.addEventListener('resize', resize);
+
+  var mat = new THREE.ShaderMaterial({
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'precision highp float;varying vec2 vUv;uniform float uTime;uniform vec2 uResolution;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float v=0.0,a=0.5,f=1.0;for(int i=0;i<3;i++){v+=a*noise(p*f);f*=2.0;a*=0.5;}return v;}void main(){vec2 uv=vUv;float aspect=uResolution.x/uResolution.y;vec2 p=uv*2.5;p.x*=aspect;float t=uTime*0.05;float v=fbm(p+t);vec3 c1=vec3(0.949,0.945,0.929);vec3 c2=vec3(0.92,0.90,0.86);float m=smoothstep(0.2,0.8,v);vec3 col=mix(c1,c2,m*0.4);gl_FragColor=vec4(col,1.0);}',
+    uniforms: { uTime: { value: 0 }, uResolution: { value: new THREE.Vector2(600, 400) } }
+  });
+
+  var mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+  scene.add(mesh);
+
+  function animate() {
+    mat.uniforms.uTime.value += 1;
+    var rect = canvas.parentElement.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) mat.uniforms.uResolution.value.set(rect.width, rect.height);
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+createFeatureCanvas('qa-canvas');
+createFeatureCanvas('demo-canvas');
+createFeatureCanvas('onboarding-canvas');
+</script>
+</body>
+</html>
